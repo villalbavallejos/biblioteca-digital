@@ -26,8 +26,8 @@ Clona este repositorio:
 
 Bash
 
-git clone https://github.com/tu-usuario/nombre-del-repositorio.git
-cd nombre-del-repositorio
+git clone https://github.com/villalbavallejos/biblioteca-digital.git
+cd biblioteca-digital
 Compila la aplicación:
 Asegúrate de tener Java instalado para este paso. El comando de Maven generará el archivo .jar que Docker usará.
 
