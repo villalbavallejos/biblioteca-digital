@@ -13,7 +13,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
- import java.util.Optional;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/books")
@@ -38,19 +38,15 @@ public class BookController {
     }
 
     @PostMapping
-    public Book createBook(@RequestBody BookDto bookDto) {
-        // En este caso, necesitas convertir el DTO a la entidad antes de guardar
-        Book book = new Book();
-        book.setTitle(bookDto.getTitle());
-        book.setAuthor(bookDto.getAuthor());
-        book.setIsbn(bookDto.getIsbn());
-        return bookService.createBook(book);
+    public ResponseEntity<BookDto> createBook(@RequestBody BookDto bookDto) {
+        BookDto createdBook = bookService.createBook(bookDto);
+        return ResponseEntity.ok(createdBook);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Book> getBookById(@PathVariable Long id) {
-        Optional<Book> book = bookService.getBookById(id);
-        return book.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<BookDto> getBookById(@PathVariable Long id) {
+        Optional<BookDto> bookDto = bookService.getBookById(id);
+        return bookDto.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
