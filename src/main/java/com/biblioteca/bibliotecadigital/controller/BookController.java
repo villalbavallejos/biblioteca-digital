@@ -8,19 +8,29 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
-import java.util.List;
-import java.util.Optional;
+ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/books")
+@Tag(name = "Books", description = "Endpoints para la gestion de libros")
 public class BookController {
 
     @Autowired
     private BookService bookService;
 
     @GetMapping
-    public Page<BookDto> getAllBooks(@RequestParam(required = false) String title, Pageable pageable) {
+    @Operation(summary = "Obtener todos los libros",
+            description = "Retorna una lista paginada y filtrable de todos los libros.")
+    @ApiResponse(responseCode = "200", description = "Operacion exitosa")
+    public Page<BookDto> getAllBooks(
+            @Parameter(description = "Filtro por título de libro")
+            @RequestParam(required = false) String title,
+            Pageable pageable) {
         if (title != null && !title.isEmpty()) {
             return bookService.searchBooks(title, pageable);
         }
